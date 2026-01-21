@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Synthetic Sight | Farmer Command Center</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .page-content { display: none; }
+        .page-content.active { display: block; }
+    </style>
+</head>
+
+<body class="bg-gray-100 flex h-screen overflow-hidden">
+
+    <aside class="w-64 bg-emerald-900 text-white flex flex-col p-6 space-y-8 hidden md:flex">
+        <div class="text-2xl font-bold tracking-tighter italic">SYNTHETIC SIGHT</div>
+        <nav class="space-y-4" id="main-nav">
+            <a href="#" onclick="showPage('dashboard')" class="nav-link block p-3 rounded-lg flex items-center active"><i class="fas fa-th-large mr-3"></i> Dashboard</a>
+            <a href="#" onclick="showPage('scanner')" class="nav-link block p-3 hover:bg-emerald-800 rounded-lg flex items-center"><i class="fas fa-eye mr-3"></i> Disease Scanner</a>
+            <a href="#" onclick="showPage('exchange')" class="nav-link block p-3 hover:bg-emerald-800 rounded-lg flex items-center"><i class="fas fa-exchange-alt mr-3"></i> Crop Exchange</a>
+            <a href="#" onclick="showPage('loans')" class="nav-link block p-3 hover:bg-emerald-800 rounded-lg flex items-center"><i class="fas fa-hand-holding-usd mr-3"></i> Agri-Loans</a>
+        </nav>
+        <div class="mt-auto p-4 bg-emerald-800 rounded-xl text-sm">
+            <p class="font-bold">Next Scan: <span id="countdown">01:59:59</span></p>
+            <p class="text-emerald-300 italic">Satellite: Sentinel-2</p>
+        </div>
+    </aside>
+
+    <main class="flex-1 overflow-y-auto p-8">
+        <div class="bg-white p-4 rounded-xl shadow-sm mb-8 flex items-center justify-between overflow-hidden border-l-4 border-yellow-500">
+            <span class="font-bold text-slate-500 uppercase text-xs mr-4">Live Market:</span>
+            <marquee class="text-sm font-medium text-slate-700">
+                🌾 Wheat: $245.20 (+1.2%) &nbsp;&nbsp;&nbsp; 🌽 Corn: $180.50 (-0.4%) &nbsp;&nbsp;&nbsp; 🥔 Potato: $45.10 (+2.1%) &nbsp;&nbsp;&nbsp; 🥤 Soybeans: $520.00 (STABLE)
+            </marquee>
+        </div>
+
+        <div id="dashboard" class="page-content active">
+            <h1 class="text-3xl font-bold text-slate-800 mb-6">Welcome Back, Farmer Joe</h1>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold text-lg">Active Field Health (Synthetic Vision)</h3>
+                            <span class="px-3 py-1 bg-red-100 text-red-600 text-xs font-bold rounded-full">3 ALERTS</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div onclick="alert('Opening Spectral Analysis for Potato Field B...')" class="cursor-pointer flex items-center p-4 bg-red-50 rounded-xl border-l-4 border-red-500 hover:bg-red-100 transition">
+                                <i class="fas fa-virus text-red-500 mr-4 text-xl"></i>
+                                <div>
+                                    <p class="font-bold text-red-800">Potential Late Blight Detected</p>
+                                    <p class="text-sm text-red-600">Potato Field B • Early Stage (Low Probability Visible to Eye)</p>
+                                </div>
+                            </div>
+                            <div onclick="alert('Opening Nitrogen Mapping for Corn Field A...')" class="cursor-pointer flex items-center p-4 bg-yellow-50 rounded-xl border-l-4 border-yellow-500 hover:bg-yellow-100 transition">
+                                <i class="fas fa-droplet text-blue-500 mr-4 text-xl"></i>
+                                <div>
+                                    <p class="font-bold text-yellow-800">Nitrogen Deficiency Warning</p>
+                                    <p class="text-sm text-yellow-600">Corn Field A • Targeted application recommended in Row 4.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-br from-indigo-600 to-blue-700 p-6 rounded-2xl text-white shadow-lg">
+                        <h3 class="text-xl font-bold mb-2">Loan Eligibility</h3>
+                        <p class="text-blue-100 text-sm mb-4">Your "Health Score" is **94/100**.</p>
+                        <div class="text-3xl font-extrabold mb-4">$25,000</div>
+                        <button onclick="applyForLoan()" id="loan-btn" class="w-full bg-white text-blue-700 py-3 rounded-xl font-bold hover:bg-blue-50 transition">Apply Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="scanner" class="page-content">
+            <h1 class="text-3xl font-bold text-slate-800 mb-6">Spectral Disease Scanner</h1>
+            <div class="bg-white p-8 rounded-2xl shadow-sm text-center">
+                <i class="fas fa-microscope text-64 text-emerald-500 mb-4 text-5xl"></i>
+                <p class="text-slate-600">Camera Active: Upload or Select a field segment to analyze spectral signatures.</p>
+                <button class="mt-6 bg-emerald-600 text-white px-6 py-2 rounded-lg font-bold">Run New Scan</button>
+            </div>
+        </div>
+
+        <div id="exchange" class="page-content">
+            <h1 class="text-3xl font-bold text-slate-800 mb-6">Marketplace</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white p-6 rounded-xl border border-emerald-500">
+                    <h4 class="font-bold">Organic Wheat (Verified)</h4>
+                    <p class="text-sm text-slate-500 mb-4">Spectral Health: 98% Optimal</p>
+                    <button onclick="this.innerHTML='Listed!'" class="bg-emerald-600 text-white px-4 py-2 rounded text-sm">List 50 Tons for Sale</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // PAGE NAVIGATION LOGIC
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.remove('active');
+            });
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Update Nav Styling
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.innerText.toLowerCase().includes(pageId)) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // LOAN APPLICATION SIMULATION
+        function applyForLoan() {
+            const btn = document.getElementById('loan-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Verifying Crop Health...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = '✅ Approved & Transferred';
+                btn.className = "w-full bg-emerald-500 text-white py-3 rounded-xl font-bold";
+                alert("Loan Approved! Synthetic Sight has verified your crop health index at 94%. Funds have been dispatched to your Ag-Wallet.");
+            }, 2500);
+        }
+
+        // DYNAMIC COUNTDOWN TIMER
+        let time = 7200; // 2 hours in seconds
+        setInterval(() => {
+            time--;
+            let hours = Math.floor(time / 3600);
+            let mins = Math.floor((time % 3600) / 60);
+            let secs = time % 60;
+            document.getElementById('countdown').innerHTML = 
+                `${hours.toString().padStart(2, '0')}:${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }, 1000);
+    </script>
+</body>
+</html>
